@@ -18,10 +18,25 @@ Directly extends prior work on land price prediction and soil organic carbon est
 
 | Model | Val Accuracy | Test Accuracy |
 |:------|:------------:|:-------------:|
-| U-Net (ResNet34, pretrained) | ~92% | ~91% |
-| U-Net (from scratch) | ~81% | ~80% |
+| U-Net (ResNet34, pretrained) | 97.7% | 97.38% |
 
-> Results approximate — run the code to reproduce exact values.
+### Per-Class Accuracy
+
+| Land Cover Class | Correct | Total | Accuracy |
+|:-----------------|:-------:|:-----:|:--------:|
+| AnnualCrop | 288 | 300 | 96.0% |
+| Forest | 292 | 297 | 98.3% |
+| HerbaceousVegetation | 292 | 302 | 96.7% |
+| Highway | 265 | 269 | 98.5% |
+| Industrial | 248 | 257 | 96.5% |
+| Pasture | 179 | 187 | 95.7% |
+| PermanentCrop | 243 | 254 | 95.7% |
+| Residential | 309 | 314 | 98.4% |
+| River | 238 | 245 | 97.1% |
+| SeaLake | 274 | 275 | 99.6% |
+| **Overall** | **2628** | **2700** | **97.38%** |
+
+**Key finding:** U-Net with a pretrained ResNet34 encoder achieves 97.38% test accuracy across all 10 land cover classes, with every class exceeding 95% accuracy. SeaLake reached 99.6% accuracy while the most challenging class (Pasture) still achieved 95.7% — demonstrating the effectiveness of transfer learning from ImageNet to satellite imagery classification.
 
 **Sample predictions:**
 
